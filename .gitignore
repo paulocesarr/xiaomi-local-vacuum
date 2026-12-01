@@ -1,0 +1,16 @@
+# Probe results can contain personal details such as room names.
+probe-output/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+# Local virtual environment
+.venv/
+# Private security audit of the home, never commit it
+auditoria-seguranca-homeassistant.md
+# Local Home Assistant test environment (uv, Python 3.14)
+.uv/
+.venv-ha/
+# Dev instance: holds the account tokens, never commit it
+dev-config/
+.claude/

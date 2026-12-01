@@ -1,0 +1,29 @@
+clean_rooms:
+  target:
+    entity:
+      integration: xiaomi_local_vacuum
+      domain: vacuum
+  fields:
+    rooms:
+      required: true
+      example: '["2", "7"]'
+      selector:
+        text:
+          multiple: true
+# 2026-11-30: zone cleaning, used by the dashboard card.
+clean_zone:
+  target:
+    entity:
+      integration: xiaomi_local_vacuum
+      domain: vacuum
+  fields:
+    zone:
+      required: true
+      example: "[10, 12, 40, 30]"
+      selector:
+        object:
+    map_date:
+      required: true
+      example: "2026-11-30T20:00:00+00:00"
+      selector:
+        text:

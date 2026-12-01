@@ -1,0 +1,184 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Região da cloud Xiaomi",
+        "description": "Escolha a região usada pela sua conta Xiaomi Home.",
+        "data": {
+          "server": "Região"
+        }
+      },
+      "scan": {
+        "title": "Iniciar sessão com um código QR",
+        "description": "Leia o código com a app Xiaomi Home, confirme na app e depois submeta. Não partilhe este código."
+      }
+    },
+    "error": {
+      "not_confirmed": "O início de sessão ainda não foi confirmado. Confirme na app e submeta de novo."
+    },
+    "abort": {
+      "cannot_connect": "Não foi possível contactar a cloud Xiaomi.",
+      "no_vacuum": "Não foi encontrado nenhum aspirador suportado nesta conta e região.",
+      "already_configured": "Este aspirador já está configurado.",
+      "reauth_successful": "Sessão iniciada de novo.",
+      "unique_id_mismatch": "Esta conta não tem o aspirador configurado."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "charging_state": {
+        "name": "Estado do carregamento",
+        "state": {
+          "charging": "A carregar",
+          "not_charging": "Sem carregar",
+          "going_to_charge": "A caminho de carregar",
+          "not_chargeable": "Sem carregamento possível",
+          "charged": "Carregado"
+        }
+      },
+      "dry_left_time": {
+        "name": "Tempo de secagem restante"
+      },
+      "cleaning_time": {
+        "name": "Tempo de limpeza"
+      },
+      "cleaned_area": {
+        "name": "Área limpa"
+      },
+      "task_status": {
+        "name": "Código da tarefa"
+      },
+      "wash_station": {
+        "name": "Código da base de lavagem"
+      },
+      "first_cleaning": {
+        "name": "Primeira limpeza"
+      },
+      "total_cleaning_time": {
+        "name": "Tempo total de limpeza"
+      },
+      "total_cleanings": {
+        "name": "Total de limpezas"
+      },
+      "total_cleaned_area": {
+        "name": "Área total limpa"
+      },
+      "main_brush_life": {
+        "name": "Vida da escova principal"
+      },
+      "main_brush_hours": {
+        "name": "Tempo restante da escova principal"
+      },
+      "side_brush_life": {
+        "name": "Vida da escova lateral"
+      },
+      "side_brush_hours": {
+        "name": "Tempo restante da escova lateral"
+      },
+      "filter_life": {
+        "name": "Vida do filtro"
+      },
+      "filter_hours": {
+        "name": "Tempo restante do filtro"
+      },
+      "mop_life": {
+        "name": "Vida da mopa"
+      },
+      "mop_hours": {
+        "name": "Tempo restante da mopa"
+      }
+    },
+    "binary_sensor": {
+      "water_tank": {
+        "name": "Caixa de água"
+      }
+    },
+    "switch": {
+      "resume_cleaning": {
+        "name": "Retomar a limpeza após carregar"
+      },
+      "carpet_boost": {
+        "name": "Reforço em tapetes"
+      },
+      "child_lock": {
+        "name": "Bloqueio para crianças"
+      },
+      "do_not_disturb": {
+        "name": "Não incomodar"
+      }
+    },
+    "select": {
+      "mop_water_level": {
+        "name": "Nível de água da mopa",
+        "state": {
+          "off": "Desligada",
+          "low": "Baixo",
+          "medium": "Médio",
+          "high": "Alto"
+        }
+      }
+    },
+    "number": {
+      "volume": {
+        "name": "Volume"
+      }
+    },
+    "button": {
+      "empty_dust_bin": {
+        "name": "Esvaziar o pó"
+      },
+      "wash_mop": {
+        "name": "Lavar a mopa"
+      },
+      "start_drying": {
+        "name": "Iniciar secagem da mopa"
+      },
+      "stop_drying": {
+        "name": "Parar secagem da mopa"
+      },
+      "reset_main_brush": {
+        "name": "Repor contador da escova principal"
+      },
+      "reset_side_brush": {
+        "name": "Repor contador da escova lateral"
+      },
+      "reset_filter": {
+        "name": "Repor contador do filtro"
+      },
+      "reset_mop": {
+        "name": "Repor contador da mopa"
+      }
+    },
+    "image": {
+      "map": {
+        "name": "Mapa"
+      }
+    }
+  },
+  "services": {
+    "clean_rooms": {
+      "name": "Limpar divisões",
+      "description": "Limpa as divisões com estes números no mapa.",
+      "fields": {
+        "rooms": {
+          "name": "Divisões",
+          "description": "Números das divisões, como aparecem no mapa."
+        }
+      }
+    },
+    "clean_zone": {
+      "name": "Limpar zona",
+      "description": "Limpa um retângulo desenhado na imagem do mapa.",
+      "fields": {
+        "zone": {
+          "name": "Zona",
+          "description": "Dois cantos opostos na imagem: x0, y0, x1, y1."
+        },
+        "map_date": {
+          "name": "Data do mapa",
+          "description": "Estado da entidade do mapa onde a zona foi desenhada."
+        }
+      }
+    }
+  }
+}

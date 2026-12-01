@@ -1,0 +1,2 @@
+# Only for tests/ha. The version must match the Home Assistant release being targeted.
+homeassistant==2026.11.3

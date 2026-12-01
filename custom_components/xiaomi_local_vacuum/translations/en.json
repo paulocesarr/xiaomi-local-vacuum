@@ -1,0 +1,184 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Xiaomi cloud region",
+        "description": "Choose the region used by your Xiaomi Home account.",
+        "data": {
+          "server": "Region"
+        }
+      },
+      "scan": {
+        "title": "Sign in with a QR code",
+        "description": "Scan the code with the Xiaomi Home app, confirm there, then press Submit. Do not share this code."
+      }
+    },
+    "error": {
+      "not_confirmed": "The sign-in is not confirmed yet. Confirm it in the app and submit again."
+    },
+    "abort": {
+      "cannot_connect": "The Xiaomi cloud could not be reached.",
+      "no_vacuum": "No supported robot was found in this account and region.",
+      "already_configured": "This robot is already set up.",
+      "reauth_successful": "Signed in again.",
+      "unique_id_mismatch": "This account does not have the configured robot."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "charging_state": {
+        "name": "Charging state",
+        "state": {
+          "charging": "Charging",
+          "not_charging": "Not charging",
+          "going_to_charge": "Going to charge",
+          "not_chargeable": "Not chargeable",
+          "charged": "Charged"
+        }
+      },
+      "dry_left_time": {
+        "name": "Drying time left"
+      },
+      "cleaning_time": {
+        "name": "Cleaning time"
+      },
+      "cleaned_area": {
+        "name": "Cleaned area"
+      },
+      "task_status": {
+        "name": "Task status code"
+      },
+      "wash_station": {
+        "name": "Wash station code"
+      },
+      "first_cleaning": {
+        "name": "First cleaning"
+      },
+      "total_cleaning_time": {
+        "name": "Total cleaning time"
+      },
+      "total_cleanings": {
+        "name": "Total cleanings"
+      },
+      "total_cleaned_area": {
+        "name": "Total cleaned area"
+      },
+      "main_brush_life": {
+        "name": "Main brush life"
+      },
+      "main_brush_hours": {
+        "name": "Main brush time left"
+      },
+      "side_brush_life": {
+        "name": "Side brush life"
+      },
+      "side_brush_hours": {
+        "name": "Side brush time left"
+      },
+      "filter_life": {
+        "name": "Filter life"
+      },
+      "filter_hours": {
+        "name": "Filter time left"
+      },
+      "mop_life": {
+        "name": "Mop pad life"
+      },
+      "mop_hours": {
+        "name": "Mop pad time left"
+      }
+    },
+    "binary_sensor": {
+      "water_tank": {
+        "name": "Water box"
+      }
+    },
+    "switch": {
+      "resume_cleaning": {
+        "name": "Resume cleaning after charging"
+      },
+      "carpet_boost": {
+        "name": "Carpet boost"
+      },
+      "child_lock": {
+        "name": "Child lock"
+      },
+      "do_not_disturb": {
+        "name": "Do not disturb"
+      }
+    },
+    "select": {
+      "mop_water_level": {
+        "name": "Mop water level",
+        "state": {
+          "off": "Off",
+          "low": "Low",
+          "medium": "Medium",
+          "high": "High"
+        }
+      }
+    },
+    "number": {
+      "volume": {
+        "name": "Volume"
+      }
+    },
+    "button": {
+      "empty_dust_bin": {
+        "name": "Empty dust bin"
+      },
+      "wash_mop": {
+        "name": "Wash mop"
+      },
+      "start_drying": {
+        "name": "Start mop drying"
+      },
+      "stop_drying": {
+        "name": "Stop mop drying"
+      },
+      "reset_main_brush": {
+        "name": "Reset main brush life"
+      },
+      "reset_side_brush": {
+        "name": "Reset side brush life"
+      },
+      "reset_filter": {
+        "name": "Reset filter life"
+      },
+      "reset_mop": {
+        "name": "Reset mop pad life"
+      }
+    },
+    "image": {
+      "map": {
+        "name": "Map"
+      }
+    }
+  },
+  "services": {
+    "clean_rooms": {
+      "name": "Clean rooms",
+      "description": "Cleans the rooms with these numbers on the map.",
+      "fields": {
+        "rooms": {
+          "name": "Rooms",
+          "description": "Room numbers, as shown on the map."
+        }
+      }
+    },
+    "clean_zone": {
+      "name": "Clean zone",
+      "description": "Cleans a rectangle drawn on the map picture.",
+      "fields": {
+        "zone": {
+          "name": "Zone",
+          "description": "Two opposite corners on the picture: x0, y0, x1, y1."
+        },
+        "map_date": {
+          "name": "Map date",
+          "description": "State of the map entity the zone was drawn on."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,2 @@
+# Pinned: used only to decrypt the robot map.
+cryptography==50.0.2
