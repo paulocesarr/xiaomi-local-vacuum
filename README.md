@@ -39,6 +39,15 @@ without internet has only been tested with a faked cloud.
 Sensors and settings only appear if the robot answers their property. The map shows the floor plan of the
 home to anyone who can see the entity in Home Assistant.
 
+## Installation
+
+Through HACS (custom repository): HACS, three dots, Custom repositories, add
+`https://github.com/paulocesarr/xiaomi-local-vacuum` as category Integration, then download it and
+restart Home Assistant. Add the integration under Settings, Devices & services. It asks for the Xiaomi
+cloud region, then shows a QR code to scan with the Xiaomi Home app. No password is asked for or stored.
+
+Manually: copy `custom_components/xiaomi_local_vacuum` into the `custom_components` folder of Home Assistant.
+
 ## Supported models
 
 Only the `xiaomi.vacuum.c102gl` (X20+) was tried on a real robot. The integration also knows
