@@ -131,14 +131,18 @@ const STYLE = `
   .controls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
   .action { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
     min-height: 68px; padding: 10px 4px; font-size: 0.85em; border-radius: var(--ha-card-border-radius, 12px); }
-  button.primary { background: var(--primary-color); color: var(--text-primary-color); }
+  /* 2026-12-06 (Paulo Cação, paulo.cacao@lcs.valantic.com): neutral, Apple-like accent for selected choices and the main
+     button. It follows the theme text colour (white on dark themes, black on light ones) instead of the theme blue.
+     Set --xlv-accent and --xlv-on-accent on the card to change it. Map zone and room shapes keep the theme colour. */
+  ha-card { --xlv-accent: var(--primary-text-color); --xlv-on-accent: var(--primary-background-color, #111114); }
+  button.primary { background: var(--xlv-accent); color: var(--xlv-on-accent); }
   .section { display: flex; flex-direction: column; gap: 8px; }
   .heading { font-size: 1.05em; font-weight: 600; }
   .segmented { display: flex; padding: 2px; gap: 2px; border-radius: 10px; background: var(--secondary-background-color); }
   .segmented button { flex: 1; min-width: 0; padding: 7px 4px; font-size: 0.85em; border-radius: 8px; background: transparent; }
   /* 2026-12-06 (Paulo Cação, paulo.cacao@lcs.valantic.com): the selected segment was hard to tell from the others on
      dark themes. It now uses the primary colour, and the map clips its picture to the rounded frame. */
-  .segmented button[aria-pressed="true"] { background: var(--primary-color); color: var(--text-primary-color, #fff);
+  .segmented button[aria-pressed="true"] { background: var(--xlv-accent); color: var(--xlv-on-accent);
     font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18); }
   .segmented button[aria-pressed="false"] { opacity: 0.7; }
   .map { overflow: hidden; }
@@ -159,7 +163,7 @@ const STYLE = `
     vector-effect: non-scaling-stroke; pointer-events: none; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .chips button { padding: 8px 14px; border-radius: 999px; }
-  .chips button[aria-pressed="true"] { background: var(--primary-color); color: var(--text-primary-color); }
+  .chips button[aria-pressed="true"] { background: var(--xlv-accent); color: var(--xlv-on-accent); }
   .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
   .tile { display: flex; flex-direction: column; gap: 4px; padding: 12px;
     border-radius: var(--ha-card-border-radius, 12px); background: var(--secondary-background-color); }
