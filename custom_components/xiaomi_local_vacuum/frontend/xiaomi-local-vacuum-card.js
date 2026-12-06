@@ -136,8 +136,13 @@ const STYLE = `
   .heading { font-size: 1.05em; font-weight: 600; }
   .segmented { display: flex; padding: 2px; gap: 2px; border-radius: 10px; background: var(--secondary-background-color); }
   .segmented button { flex: 1; min-width: 0; padding: 7px 4px; font-size: 0.85em; border-radius: 8px; background: transparent; }
-  .segmented button[aria-pressed="true"] { background: var(--card-background-color); font-weight: 600;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18); }
+  /* 2026-12-06 (Paulo Cação, paulo.cacao@lcs.valantic.com): the selected segment was hard to tell from the others on
+     dark themes. It now uses the primary colour, and the map clips its picture to the rounded frame. */
+  .segmented button[aria-pressed="true"] { background: var(--primary-color); color: var(--text-primary-color, #fff);
+    font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18); }
+  .segmented button[aria-pressed="false"] { opacity: 0.7; }
+  .map { overflow: hidden; }
+  .map svg { border-radius: calc(var(--ha-card-border-radius, 12px) - 4px); }
   .map svg { display: block; width: 100%; max-height: 400px; }
   .shape { fill: var(--primary-color); fill-opacity: 0; stroke: none; pointer-events: all; cursor: pointer; }
   .shape[aria-pressed="true"] { fill-opacity: 0.55; }
