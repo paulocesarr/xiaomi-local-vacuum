@@ -1,19 +1,19 @@
 # Xiaomi Local Vacuum for Home Assistant
 
-A new Home Assistant integration for the `xiaomi.vacuum.c102gl`, designed with security first.
-Other Xiaomi and Dreame robot vacuums are supported from their public specification only (see Supported models).
-A first version of the integration is in `custom_components/xiaomi_local_vacuum`.
-It passes tests inside a real Home Assistant 2026.11.3 core, with the cloud and the robot faked.
-On a local test instance, the QR code sign-in worked with the Xiaomi Home app and the vacuum and battery
-entities were created from the real robot. Fan speed, start, pause, stop and return to dock were then
-confirmed on the robot (firmware 4.5.6_1087), from a computer on the same network. It has not been tried on
-a Home Assistant server yet, so do not install it in production.
+Control Xiaomi robot vacuums from Home Assistant **over your local network**, with a dashboard card
+that lets you tap rooms or draw a zone on the map. Built with security first: sign-in is by QR code with
+the Xiaomi Home app (no password is asked for or stored), commands go straight to the robot, and the
+Xiaomi cloud is only used to sign in and to fetch the map.
 
-Local test instance (loopback web interface, without Bluetooth):
+- Start, pause, stop, dock, locate and fan speed, plus sensors, settings and dock station buttons.
+- Map picture, cleaning chosen rooms (also by Home Assistant area) and cleaning a rectangle drawn on the map.
+- Works without internet once set up: control stays local and the last map is kept.
+- Supports 96 Xiaomi and Dreame models from their public specification (see Supported models).
 
-```bash
-.venv-ha/bin/python tools/run_dev_ha.py -c dev-config
-```
+**Status:** the Xiaomi Robot Vacuum X20+ (`xiaomi.vacuum.c102gl`) was tried on a real robot, with firmware
+4.5.6_1087. **All other models are untested** and may fail or do the wrong thing. Please open an issue to
+tell what works. The zone and room choice in the card, and mop washing and drying, are also untested on
+the real robot (see the table below).
 
 ## What it covers
 
@@ -50,8 +50,8 @@ Manually: copy `custom_components/xiaomi_local_vacuum` into the `custom_componen
 
 ## Supported models
 
-Only the `xiaomi.vacuum.c102gl` (X20+) was tried on a real robot. The integration also knows
-96 other Xiaomi and Dreame robot vacuum models, and offers each one what its public MIoT
+Only the `xiaomi.vacuum.c102gl` (X20+) was tried on a real robot. The integration knows 96 Xiaomi
+and Dreame robot vacuum models in all, and offers each one what its public MIoT
 specification (miot-spec.org) lists. **These are not tested: they may fail or do the wrong thing.**
 Please report what works and what does not.
 
@@ -180,6 +180,12 @@ Probe and client tests:
 
 ```bash
 .venv/bin/python -m unittest discover -s tests -v
+```
+
+A local Home Assistant for development (loopback web interface, without Bluetooth):
+
+```bash
+.venv-ha/bin/python tools/run_dev_ha.py -c dev-config
 ```
 
 Home Assistant tests need Python 3.14.2 or later, here installed by `uv` in a second environment:
