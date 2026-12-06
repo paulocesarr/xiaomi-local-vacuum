@@ -466,7 +466,7 @@ class IntegrationTests(unittest.IsolatedAsyncioTestCase):
             entry = await self.add_entry()
             await self.hass.config_entries.async_reload(entry.entry_id)
             await self.hass.async_block_till_done()
-        add.assert_called_once_with(self.hass, f"{card.CARD_URL}?v=0.5.1")
+        add.assert_called_once_with(self.hass, f"{card.CARD_URL}?v=0.5.2")
         client_url = f"http://127.0.0.1:{self.port}{card.CARD_URL}"
         async with aiohttp.ClientSession() as session, session.get(client_url) as response:
             self.assertEqual(response.status, 200)
