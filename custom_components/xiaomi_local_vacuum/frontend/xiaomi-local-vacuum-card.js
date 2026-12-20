@@ -24,6 +24,8 @@ export const OPTIONS = {
   draw_zone: true,
   show_controls: true,
   show_fan_speed: true,
+  // 2026-12-20: vacuum only, mop only or both. Only robots with the cleaning mode entity show it.
+  show_cleaning_mode: true,
   show_cleaning_stats: true,
   show_settings: false,
   show_station: false,
@@ -47,7 +49,7 @@ const TEXT = {
     rooms_ready: "Rooms chosen: {count}. Press Start to clean them. Tap a room again to remove it.",
     zone_ready: "Press Start to clean the zone. Tap the map to erase it.",
     controls_needed: "Turn on Controls in the card editor to start cleaning.",
-    show_fan_speed: "Suction level", show_cleaning_stats: "Cleaning information",
+    show_fan_speed: "Suction level", show_cleaning_mode: "Cleaning mode", show_cleaning_stats: "Cleaning information",
     show_settings: "Settings", show_station: "Dock station", show_consumables: "Consumables",
     entity: "Vacuum", title: "Title", areas: "Areas that can be cleaned from the card",
     start: "Start", pause: "Pause", stop: "Stop", return_to_base: "Dock", locate: "Locate",
@@ -64,7 +66,8 @@ const TEXT = {
     rooms_ready: "Divisões escolhidas: {count}. Carregue em Iniciar para as limpar. Toque outra vez para retirar.",
     zone_ready: "Carregue em Iniciar para limpar a zona. Toque no mapa para a apagar.",
     controls_needed: "Ligue os Controlos no editor do card para iniciar a limpeza.",
-    show_fan_speed: "Potência de aspiração", show_cleaning_stats: "Informação da limpeza",
+    show_fan_speed: "Potência de aspiração", show_cleaning_mode: "Modo de limpeza",
+    show_cleaning_stats: "Informação da limpeza",
     show_settings: "Definições", show_station: "Base", show_consumables: "Consumíveis",
     entity: "Aspirador", title: "Título", areas: "Áreas que se podem limpar a partir do card",
     start: "Iniciar", pause: "Pausar", stop: "Parar", return_to_base: "Base", locate: "Localizar",
@@ -352,6 +355,7 @@ class VacuumCard extends Base {
         vacuum.attributes.fan_speed,
         (speed) => this._call("vacuum", "set_fan_speed", { ...target, fan_speed: speed }), offline)));
     }
+    if (config.show_cleaning_mode) this._cleaningMode(card, entities);
     if (config.areas.length) this._areas(card);
     if (config.show_cleaning_stats) this._stats(card, entities);
     if (config.show_settings) this._settings(card, entities);
@@ -737,18 +741,29 @@ class VacuumCard extends Base {
       ])))));
   }
 
+  /** The options of a select entity as a segmented control. */
+  _selectControl(id, label) {
+    const hass = this._hass;
+    const state = hass.states[id];
+    const name = (option) => hass.formatEntityState?.({ ...state, state: option }) || option;
+    return this._segmented(
+      label, (state.attributes.options || []).map((option) => [option, name(option)]), state.state,
+      (option) => this._call("select", "select_option", { entity_id: id, option }),
+      state.state === "unavailable");
+  }
+
+  _cleaningMode(card, entities) {
+    const id = entities.cleaning_mode;
+    if (!id) return;
+    const title = text(this._hass, "show_cleaning_mode");
+    card.append(this._section(title, this._selectControl(id, title)));
+  }
+
   _settings(card, entities) {
     const hass = this._hass;
     const rows = [];
     const level = entities.mop_water_level;
-    if (level) {
-      const state = hass.states[level];
-      const label = (option) => hass.formatEntityState?.({ ...state, state: option }) || option;
-      rows.push(this._stackedRow(this._name(level), this._segmented(
-        this._name(level), (state.attributes.options || []).map((option) => [option, label(option)]), state.state,
-        (option) => this._call("select", "select_option", { entity_id: level, option }),
-        state.state === "unavailable")));
-    }
+    if (level) rows.push(this._stackedRow(this._name(level), this._selectControl(level, this._name(level))));
     const volume = entities.volume;
     if (volume) {
       const slider = element("input", {
