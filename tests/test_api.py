@@ -54,6 +54,28 @@ def covered(path):
 PROFILE = profile.PROFILES[const.MODEL]
 
 
+class CleaningModeTests(unittest.TestCase):
+    def test_reads_only_the_mode_bits(self):
+        # The higher bits hold other station settings, such as when the mops are washed.
+        for raw, key in ((2, "sweeping"), (1, "mopping"), (0, "sweeping_and_mopping"), (0x0A0F01, "mopping")):
+            with self.subTest(raw=raw):
+                self.assertEqual(PROFILE.cleaning_mode_key(raw), key)
+        for raw in (3, None, "2", True):
+            with self.subTest(raw=raw):
+                self.assertIsNone(PROFILE.cleaning_mode_key(raw))
+
+    def test_writes_the_mode_and_keeps_the_other_bits(self):
+        self.assertEqual(PROFILE.cleaning_mode_value("sweeping", 0x0A0F01), 0x0A0F02)
+        self.assertEqual(PROFILE.cleaning_mode_value("sweeping_and_mopping", 0x0A0F03), 0x0A0F00)
+        self.assertEqual(PROFILE.cleaning_mode_value("mopping", 2), 1)
+        self.assertIsNone(PROFILE.cleaning_mode_value("unknown", 2))
+        # Without the current value the other bits are unknown, so nothing is written.
+        self.assertIsNone(PROFILE.cleaning_mode_value("mopping", None))
+
+    def test_other_models_have_no_cleaning_mode(self):
+        self.assertEqual(profile.PROFILES["xiaomi.vacuum.ov71gl"].cleaning_modes, [])
+
+
 class StatusTests(unittest.TestCase):
     def test_status_values(self):
         self.assertEqual(PROFILE.activity_for(13, 0), "docked")

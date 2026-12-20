@@ -72,6 +72,24 @@ class Profile:
     def water_value(self, key: str) -> int | None:
         return next((number for number, name in self.water if name == key), None)
 
+    # What to clean: sweep only, mop only or both. The robot keeps other station settings in the
+    # higher bits of the same value, so only the bits of the mode are read and replaced.
+    @property
+    def cleaning_modes(self) -> list[tuple[int, str]]:
+        return [(value, key) for value, key in self.raw.get("cleaning_mode", [])]
+
+    def cleaning_mode_key(self, raw) -> str | None:
+        if not isinstance(raw, int) or isinstance(raw, bool):
+            return None
+        return next((key for number, key in self.cleaning_modes if number == raw & CLEANING_MODE_BITS), None)
+
+    def cleaning_mode_value(self, key: str, raw) -> int | None:
+        """The value to write for the mode, keeping the other bits of the current value."""
+        number = next((number for number, name in self.cleaning_modes if name == key), None)
+        if number is None or not isinstance(raw, int) or isinstance(raw, bool):
+            return None
+        return (raw & ~CLEANING_MODE_BITS) | number
+
     @property
     def charging(self) -> dict[int, str]:
         return {int(value): state for value, state in self.raw["charging"].items()}
@@ -133,6 +151,9 @@ class Profile:
             {"piid": 10, "value": json.dumps({"areas": areas}, separators=(",", ":"))},
         ]
 
+
+# The two lowest bits of the Dreame cleaning-mode property hold the mode itself.
+CLEANING_MODE_BITS = 0x03
 
 # Work modes of start-clean (upstream values).
 WORK_MODE_ROOMS = 18
