@@ -8,6 +8,7 @@ import json
 import random
 import re
 import sys
+import time
 import unittest
 import zlib
 from http.cookies import SimpleCookie
@@ -141,6 +142,25 @@ class CloudTests(unittest.TestCase):
         session = asyncio.run(run())
         self.assertEqual((session.user_id, session.service_token), ("7", "tok"))
         self.assertNotIn("tok", repr(session))
+
+    def test_qr_poll_waits_for_the_long_poll_but_not_past_expiry(self):
+        timeouts = []
+
+        async def fake_fetch(method, url, *, timeout=15, **kwargs):
+            timeouts.append(timeout)
+            raise errors.CloudError("Timeout from x.mi.com")
+
+        async def run(seconds_left):
+            client = cloud.XiaomiCloud(FakeHttp(), "de")
+            client._fetch = fake_fetch
+            login = cloud.QrLogin("https://account.xiaomi.com/l", "https://x.mi.com/lp", time.monotonic() + seconds_left)
+            return await client.finish_qr_login(login)
+
+        self.assertIsNone(asyncio.run(run(300)))
+        self.assertIsNone(asyncio.run(run(5)))
+        self.assertEqual(timeouts[0], cloud.QR_POLL_SECONDS)
+        self.assertGreater(cloud.QR_POLL_SECONDS, 10)
+        self.assertLessEqual(timeouts[1], 5)
 
     def test_redirect_to_another_host_is_blocked_before_any_request(self):
         http = FakeHttp(FakeResponse(status=302, location="https://evil.example/?t=SECRET"))

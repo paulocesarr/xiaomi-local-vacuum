@@ -10,6 +10,7 @@ import asyncio
 import base64
 import hashlib
 import json
+import logging
 import os
 import time
 import urllib.parse
@@ -22,6 +23,11 @@ from .errors import AuthError, CloudError
 ALLOWED_DOMAINS = ("xiaomi.com", "mi.com", "xiaomi.net", "mi-fds.com")
 MAX_REDIRECTS = 5
 MAX_DOWNLOAD_BYTES = 10 * 1024 * 1024
+# Xiaomi holds the long-poll request open until the code is confirmed. A short timeout cuts it
+# before the answer arrives, so each poll waits up to this long (never past the code's expiry).
+QR_POLL_SECONDS = 60
+
+_LOGGER = logging.getLogger(__name__)
 
 
 def check_url(url: str) -> str:
@@ -170,16 +176,20 @@ class XiaomiCloud:
         except (KeyError, TypeError, ValueError):
             raise CloudError("unexpected sign-in answer") from None
 
-    async def finish_qr_login(self, login: QrLogin, wait: float = 10) -> Session | None:
+    async def finish_qr_login(self, login: QrLogin, wait: float = QR_POLL_SECONDS) -> Session | None:
         """Ask once whether the QR code was confirmed. None means not yet."""
+        wait = max(1.0, min(wait, login.expires_at - time.monotonic()))
         try:
             body, _ = await self._fetch("GET", login.poll_url, timeout=wait)
             answer = parse_login_json(body)
         except CloudError as err:
             if str(err).startswith("Blocked"):
                 raise
+            # Client errors never hold URLs or tokens, so they are safe to log.
+            _LOGGER.debug("QR code not confirmed yet: %s", err)
             return None
         if "ssecurity" not in answer:
+            _LOGGER.debug("QR code not confirmed yet: answer without a session (code %s)", answer.get("code"))
             return None
         try:
             _, cookies = await self._fetch("GET", answer["location"])
