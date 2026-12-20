@@ -20,6 +20,8 @@ PROPERTIES = {
     "side_brush_life": (10, 2), "filter_life": (11, 1), "filter_hours": (11, 2), "first_cleaning": (12, 1),
     "total_cleaning_time": (12, 2), "total_cleanings": (12, 3), "total_cleaned_area": (12, 4),
     "mop_life": (18, 1), "mop_hours": (18, 2),
+    # Added after the others, from upstream: not yet confirmed on the real robot.
+    "cleaning_mode": (4, 23),
 }
 ACTIONS = {
     "start": (2, 1), "pause": (2, 2), "stop": (4, 2), "return_home": (3, 1), "locate": (7, 1),
@@ -49,6 +51,13 @@ class VerifiedProfile(unittest.TestCase):
 
     def test_water_levels(self):
         self.assertEqual(self.profile["water"], [[1, "low"], [2, "medium"], [3, "high"]])
+
+    def test_cleaning_modes(self):
+        # Robots that lift their mops: 0 both, 1 mop only, 2 sweep only (upstream).
+        self.assertEqual(self.profile["cleaning_mode"], [[2, "sweeping"], [1, "mopping"], [0, "sweeping_and_mopping"]])
+
+    def test_cleaning_mode_only_on_the_verified_model(self):
+        self.assertEqual([m for m, p in self.all.items() if "cleaning_mode" in p], [MODEL])
 
     def test_status_and_charging(self):
         self.assertEqual({int(k): v for k, v in self.profile["activity"].items()}, ACTIVITY)

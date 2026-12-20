@@ -108,6 +108,14 @@
       }
     },
     "select": {
+      "cleaning_mode": {
+        "name": "Cleaning mode",
+        "state": {
+          "sweeping": "Vacuum only",
+          "mopping": "Mop only",
+          "sweeping_and_mopping": "Vacuum and mop"
+        }
+      },
       "mop_water_level": {
         "name": "Mop water level",
         "state": {

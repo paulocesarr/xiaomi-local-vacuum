@@ -343,6 +343,12 @@ def build(model: str, spec: dict, keys: dict[str, str]) -> dict:
     }
     if fan:
         profile["fan"] = fan[1]
+    if model == VERIFIED:
+        # What to clean (vacuum-extend.cleaning-mode). The numbers depend on whether the robot lifts
+        # its mops, which the spec does not say, so only the verified model has it. It lifts them,
+        # and on such robots upstream reads the two lowest bits as 0 both, 1 mop only, 2 sweep only.
+        roles["cleaning_mode"] = [4, 23]
+        profile["cleaning_mode"] = [[2, "sweeping"], [1, "mopping"], [0, "sweeping_and_mopping"]]
     if water:
         profile["water"] = water[1]
     if "volume" in roles:

@@ -63,6 +63,8 @@ VALUES = {
     "do_not_disturb": False,
     "volume": 40,
     "first_cleaning": 1700000000,
+    # Mop only, with other station settings in the higher bits.
+    "cleaning_mode": 0x0A0F01,
     # Refused by this fake robot, so no entity may appear for it.
     "carpet_boost": None,
 }
@@ -298,6 +300,7 @@ class IntegrationTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(state("sensor", "main_brush_life"), "1")
         self.assertEqual(state("binary_sensor", "water_tank"), "on")
         self.assertEqual(state("select", "mop_water_level"), "low")
+        self.assertEqual(state("select", "cleaning_mode"), "mopping")
         self.assertEqual(state("number", "volume"), "40")
         self.assertEqual(state("switch", "child_lock"), "on")
         self.assertIsNone(self.entity_id("switch", "424242_carpet_boost"))
@@ -314,6 +317,8 @@ class IntegrationTests(unittest.IsolatedAsyncioTestCase):
             self.set_property.assert_called_with(*expected)
         await call("select", "select_option", "mop_water_level", option="high")
         self.set_property.assert_called_with((4, 5), 3)
+        await call("select", "select_option", "cleaning_mode", option="sweeping")
+        self.set_property.assert_called_with((4, 23), 0x0A0F02)
         await call("number", "set_value", "volume", value=70)
         self.set_property.assert_called_with((7, 1), 70)
         for key, action in STATION_ACTIONS.items():

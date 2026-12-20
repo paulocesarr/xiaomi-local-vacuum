@@ -12030,6 +12030,20 @@
     "2": "not_charging",
     "5": "going_to_charge"
    },
+   "cleaning_mode": [
+    [
+     2,
+     "sweeping"
+    ],
+    [
+     1,
+     "mopping"
+    ],
+    [
+     0,
+     "sweeping_and_mopping"
+    ]
+   ],
    "fan": [
     [
      0,
@@ -12081,6 +12095,10 @@
     "cleaned_area": [
      4,
      3
+    ],
+    "cleaning_mode": [
+     4,
+     23
     ],
     "cleaning_time": [
      4,

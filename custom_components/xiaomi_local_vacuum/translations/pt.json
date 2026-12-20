@@ -108,6 +108,14 @@
       }
     },
     "select": {
+      "cleaning_mode": {
+        "name": "Modo de limpeza",
+        "state": {
+          "sweeping": "Só aspirar",
+          "mopping": "Só lavar",
+          "sweeping_and_mopping": "Aspirar e lavar"
+        }
+      },
       "mop_water_level": {
         "name": "Nível de água da mopa",
         "state": {

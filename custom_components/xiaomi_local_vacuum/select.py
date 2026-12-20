@@ -1,4 +1,8 @@
-"""Water level used while mopping. Writing it works on the real robot."""
+"""Water level used while mopping, and what to clean.
+
+Writing the water level works on the real robot. The cleaning mode follows upstream and was not
+yet tried on one.
+"""
 
 from __future__ import annotations
 
@@ -14,8 +18,13 @@ from .entity import VacuumKeyEntity
 async def async_setup_entry(
     hass: HomeAssistant, entry: VacuumConfigEntry, async_add_entities: AddConfigEntryEntitiesCallback
 ) -> None:
-    if entry.runtime_data.data.get("mop_water_level") is not None:
-        async_add_entities([MopWaterLevel(entry.runtime_data, "mop_water_level")])
+    coordinator = entry.runtime_data
+    entities: list[SelectEntity] = []
+    if coordinator.data.get("mop_water_level") is not None:
+        entities.append(MopWaterLevel(coordinator, "mop_water_level"))
+    if coordinator.profile.cleaning_modes and coordinator.data.get("cleaning_mode") is not None:
+        entities.append(CleaningMode(coordinator, "cleaning_mode"))
+    async_add_entities(entities)
 
 
 class MopWaterLevel(VacuumKeyEntity, SelectEntity):
@@ -33,4 +42,23 @@ class MopWaterLevel(VacuumKeyEntity, SelectEntity):
         value = profile.water_value(option)
         if value is None:
             raise HomeAssistantError("Unknown water level")
+        await self._async_send(self.coordinator.device.set_property, profile.properties[self._key], value)
+
+
+class CleaningMode(VacuumKeyEntity, SelectEntity):
+    """Vacuum only, mop only, or both."""
+
+    def __init__(self, coordinator, key: str) -> None:
+        super().__init__(coordinator, key)
+        self._attr_options = [name for _, name in coordinator.profile.cleaning_modes]
+
+    @property
+    def current_option(self) -> str | None:
+        return self.coordinator.profile.cleaning_mode_key(self._value)
+
+    async def async_select_option(self, option: str) -> None:
+        profile = self.coordinator.profile
+        value = profile.cleaning_mode_value(option, self._value)
+        if value is None:
+            raise HomeAssistantError("Unknown cleaning mode")
         await self._async_send(self.coordinator.device.set_property, profile.properties[self._key], value)
