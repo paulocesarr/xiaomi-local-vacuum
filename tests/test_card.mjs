@@ -71,6 +71,7 @@ hass.states["vacuum.robot"] = { state: "docked", attributes: {
   friendly_name: "Robot", fan_speed: "Strong", fan_speed_list: ["Silent", "Strong"] } };
 add("image.mapa", "map", "2026-01-01T00:00:00", { entity_picture: "/api/image_proxy/image.mapa?token=t" });
 add("switch.lock", "child_lock", "off");
+add("select.modo", "cleaning_mode", "mopping", { options: ["sweeping", "mopping", "sweeping_and_mopping"] });
 add("number.volume", "volume", "40");
 add("button.dust", "empty_dust_bin", "unknown");
 add("button.reset", "reset_filter", "unknown");
@@ -114,6 +115,18 @@ assert.ok(!labels(element.shadowRoot).includes("Pausar"), "no pause on this mode
 assert.ok(labels(element.shadowRoot).includes("Iniciar") && labels(element.shadowRoot).includes("Parar"));
 assert.ok(!labels(element.shadowRoot).includes("Localizar") && !labels(element.shadowRoot).includes("Base"));
 delete hass.states["vacuum.robot"].attributes.supported_features;
+element.hass = hass;
+
+// 2026-12-20: the cleaning mode is a row of choices that writes the select entity.
+const modes = element.shadowRoot.all("div").find((node) => node.attributes?.["aria-label"] === "Modo de limpeza");
+assert.deepEqual(modes.all("button").map(label), ["sweeping", "mopping", "sweeping_and_mopping"]);
+assert.equal(modes.all("button").find((button) => label(button) === "mopping").attributes["aria-pressed"], "true");
+modes.all("button")[0].listeners.click();
+assert.deepEqual(calls.pop(), ["select", "select_option", { entity_id: "select.modo", option: "sweeping" }]);
+assert.ok(!draw({ show_cleaning_mode: false, show_settings: false }).all("button").some((b) => label(b) === "sweeping_and_mopping"),
+  "the cleaning mode can be hidden");
+draw({ ...everything, areas: ["kitchen", "hall", "deleted_area"] });
+hass.states["vacuum.robot"] = { ...hass.states["vacuum.robot"], state: "cleaning" };
 element.hass = hass;
 
 press(element.shadowRoot, "Strong");

@@ -23,6 +23,7 @@ the real robot (see the table below).
 | Fan speed, start, pause, stop, return to dock | Yes |
 | Consumable, cleaning and dock sensors, water box | No |
 | Mop water level, resume after charging, carpet boost, child lock, do not disturb, volume | Yes |
+| Cleaning mode: vacuum only, mop only or both (X20+ only, also in the card) | No |
 | Locate, empty dust bin | Yes |
 | Wash mop, start and stop mop drying | Not confirmed (drying with action 2.8 was refused) |
 | Consumable counter resets (disabled by default, cannot be undone) | No |
