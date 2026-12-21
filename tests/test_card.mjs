@@ -123,6 +123,23 @@ assert.deepEqual(modes.all("button").map(label), ["sweeping", "mopping", "sweepi
 assert.equal(modes.all("button").find((button) => label(button) === "mopping").attributes["aria-pressed"], "true");
 modes.all("button")[0].listeners.click();
 assert.deepEqual(calls.pop(), ["select", "select_option", { entity_id: "select.modo", option: "sweeping" }]);
+// 2026-12-21: the water level sits under the mode, not in the settings, and is hidden when only vacuuming.
+add("select.agua", "mop_water_level", "medium", { options: ["low", "medium", "high"] });
+const water = (root) => root.all("div").find((node) => node.attributes?.["aria-label"] === "select.agua");
+const section = (root, name) => root.all("div").find((node) => node.className === "section"
+  && node.children[0]?.textContent === name);
+root = draw({ ...everything });
+assert.ok(water(section(root, "Modo de limpeza")), "water level under the cleaning mode");
+assert.ok(!water(section(root, "Definições")), "not twice");
+water(root).all("button")[2].listeners.click();
+assert.deepEqual(calls.pop(), ["select", "select_option", { entity_id: "select.agua", option: "high" }]);
+hass.states["select.modo"] = { ...hass.states["select.modo"], state: "sweeping" };
+assert.ok(!water(draw({ ...everything })), "hidden when only vacuuming");
+hass.states["select.modo"] = { ...hass.states["select.modo"], state: "unknown" };
+assert.ok(water(draw({ ...everything })), "shown when the mode is unknown");
+// With the cleaning mode hidden, the water level stays in the settings.
+assert.ok(water(section(draw({ ...everything, show_cleaning_mode: false }), "Definições")));
+hass.states["select.modo"] = { ...hass.states["select.modo"], state: "mopping" };
 assert.ok(!draw({ show_cleaning_mode: false, show_settings: false }).all("button").some((b) => label(b) === "sweeping_and_mopping"),
   "the cleaning mode can be hidden");
 draw({ ...everything, areas: ["kitchen", "hall", "deleted_area"] });
