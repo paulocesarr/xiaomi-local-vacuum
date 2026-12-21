@@ -752,18 +752,31 @@ class VacuumCard extends Base {
       state.state === "unavailable");
   }
 
+  /** The water level goes with the cleaning mode, when the card shows that. */
+  _waterWithMode(entities) {
+    return Boolean(this._config.show_cleaning_mode && entities.cleaning_mode && entities.mop_water_level);
+  }
+
   _cleaningMode(card, entities) {
     const id = entities.cleaning_mode;
     if (!id) return;
     const title = text(this._hass, "show_cleaning_mode");
-    card.append(this._section(title, this._selectControl(id, title)));
+    const content = [this._selectControl(id, title)];
+    // 2026-12-21: the water level sits under the mode and is hidden when the robot only vacuums.
+    // An unknown mode still shows it, so it is never out of reach.
+    const level = entities.mop_water_level;
+    if (this._waterWithMode(entities) && this._hass.states[id].state !== "sweeping") {
+      content.push(element("div", { className: "label", textContent: this._name(level) }),
+        this._selectControl(level, this._name(level)));
+    }
+    card.append(this._section(title, ...content));
   }
 
   _settings(card, entities) {
     const hass = this._hass;
     const rows = [];
     const level = entities.mop_water_level;
-    if (level) rows.push(this._stackedRow(this._name(level), this._selectControl(level, this._name(level))));
+    if (level && !this._waterWithMode(entities)) rows.push(this._stackedRow(this._name(level), this._selectControl(level, this._name(level))));
     const volume = entities.volume;
     if (volume) {
       const slider = element("input", {
