@@ -35,6 +35,13 @@ class VacuumBaseEntity(CoordinatorEntity[VacuumCoordinator]):
         except VacuumError as err:
             raise HomeAssistantError(str(err)) from None
 
+    async def _async_set(self, key: str, value) -> None:
+        """Write one robot property and show it at once."""
+        try:
+            await self.coordinator.async_set_value(key, value)
+        except VacuumError as err:
+            raise HomeAssistantError(str(err)) from None
+
 
 class VacuumKeyEntity(VacuumBaseEntity):
     """An entity tied to one robot property or action, named through its translation key."""

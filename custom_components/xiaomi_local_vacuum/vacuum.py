@@ -152,4 +152,4 @@ class XiaomiVacuum(VacuumBaseEntity, StateVacuumEntity):
         value = profile.fan_value(fan_speed)
         if value is None:
             raise HomeAssistantError("Unknown fan speed")
-        await self._async_send(self.coordinator.device.set_property, profile.properties["mode"], value)
+        await self._async_set("mode", value)

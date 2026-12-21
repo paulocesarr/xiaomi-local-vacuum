@@ -34,4 +34,4 @@ class Volume(VacuumKeyEntity, NumberEntity):
         return self._value
 
     async def async_set_native_value(self, value: float) -> None:
-        await self._async_send(self.coordinator.device.set_property, self.coordinator.profile.properties[self._key], int(value))
+        await self._async_set(self._key, int(value))

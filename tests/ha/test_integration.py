@@ -319,6 +319,14 @@ class IntegrationTests(unittest.IsolatedAsyncioTestCase):
         self.set_property.assert_called_with((4, 5), 3)
         await call("select", "select_option", "cleaning_mode", option="sweeping")
         self.set_property.assert_called_with((4, 23), 0x0A0F02)
+        # 2026-12-21: a second change within the 10 second refresh cooldown is shown at once,
+        # although the full read that confirms it has not run yet (this fake robot still
+        # answers the old values).
+        await call("select", "select_option", "cleaning_mode", option="sweeping_and_mopping")
+        self.set_property.assert_called_with((4, 23), 0x0A0F00)
+        self.assertEqual(state("select", "cleaning_mode"), "sweeping_and_mopping")
+        await call("switch", "turn_on", "child_lock")
+        self.assertEqual(state("switch", "child_lock"), "on")
         await call("number", "set_value", "volume", value=70)
         self.set_property.assert_called_with((7, 1), 70)
         for key, action in STATION_ACTIONS.items():
