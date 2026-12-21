@@ -30,7 +30,7 @@ class VacuumSwitch(VacuumKeyEntity, SwitchEntity):
     async def _async_write(self, state: bool) -> None:
         # The value is written in the type the robot reports: a boolean or 0/1.
         value = state if isinstance(self._value, bool) else int(state)
-        await self._async_send(self.coordinator.device.set_property, self.coordinator.profile.properties[self._key], value)
+        await self._async_set(self._key, value)
 
     async def async_turn_on(self, **kwargs) -> None:
         await self._async_write(True)

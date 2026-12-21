@@ -53,6 +53,17 @@ class VacuumCoordinator(DataUpdateCoordinator[dict]):
         await self.hass.async_add_executor_job(function, *args)
         await self.async_request_refresh()
 
+    async def async_set_value(self, key: str, value) -> None:
+        """Write one property. The entities show the new value as soon as the robot accepts it.
+
+        The full read that follows can wait up to 10 seconds (the refresh cooldown of Home
+        Assistant) after an earlier change, so it only confirms the value.
+        """
+        await self.hass.async_add_executor_job(self.device.set_property, self.profile.properties[key], value)
+        self.data = {**self.data, key: value}
+        self.async_update_listeners()
+        await self.async_request_refresh()
+
 
 async def _async_refresh_from_cloud(hass: HomeAssistant, entry: ConfigEntry) -> None:
     """Update the robot address and token, which change with DHCP or a new pairing."""

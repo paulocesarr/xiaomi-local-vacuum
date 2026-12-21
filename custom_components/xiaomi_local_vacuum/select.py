@@ -42,7 +42,7 @@ class MopWaterLevel(VacuumKeyEntity, SelectEntity):
         value = profile.water_value(option)
         if value is None:
             raise HomeAssistantError("Unknown water level")
-        await self._async_send(self.coordinator.device.set_property, profile.properties[self._key], value)
+        await self._async_set(self._key, value)
 
 
 class CleaningMode(VacuumKeyEntity, SelectEntity):
@@ -61,4 +61,4 @@ class CleaningMode(VacuumKeyEntity, SelectEntity):
         value = profile.cleaning_mode_value(option, self._value)
         if value is None:
             raise HomeAssistantError("Unknown cleaning mode")
-        await self._async_send(self.coordinator.device.set_property, profile.properties[self._key], value)
+        await self._async_set(self._key, value)
